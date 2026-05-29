@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaCalc premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+    
+    
+<div class="app">
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="app-logo">
+      <div class="logo-icon">🧮</div>
+      <div class="logo-text">Nexa<span>Calc</span></div>
+    </div>
+    <div class="version-tag">v2.0 Premium</div>
+  </div>
+ 
+  <!-- CALCULATOR CARD -->
+  <div class="calc-card">
+ 
+    <!-- MODE TABS -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="tab-basic" onclick="switchMode('basic')">⊞ Basic</button>
+      <button class="mode-btn" id="tab-sci" onclick="switchMode('sci')">∫ Scientific</button>
+      <button class="mode-btn" id="tab-hist" onclick="toggleHistory()">⟳ History</button>
+    </div>
+ 
+    <!-- DISPLAY -->
+    <div class="display">
+      <div class="expr-line" id="expr">0</div>
+      <div class="result-line big" id="result">0</div>
+      <div class="display-meta">
+        <div class="angle-mode" id="angleMode" onclick="toggleAngle()">DEG</div>
+        <div class="mem-indicator" id="memInd">M</div>
+      </div>
+    </div>
+ 
+    <!-- HISTORY PANEL -->
+    <div class="history-panel" id="historyPanel">
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No calculations yet</div>
+      </div>
+    </div>
+ 
+    <!-- SCIENTIFIC PANEL -->
+    <div class="sci-panel" id="sciPanel">
+      <div class="sci-grid">
+        <!-- Row 1 -->
+        <button class="btn btn-sci gold" onclick="sciFunc('sin')">sin</button>
+        <button class="btn btn-sci gold" onclick="sciFunc('cos')">cos</button>
+        <button class="btn btn-sci gold" onclick="sciFunc('tan')">tan</button>
+        <button class="btn btn-sci gold" onclick="sciFunc('log')">log</button>
+        <button class="btn btn-sci gold" onclick="sciFunc('ln')">ln</button>
+        <!-- Row 2 -->
+        <button class="btn btn-sci gold" onclick="sciFunc('asin')">sin⁻¹</button>
+        <button class="btn btn-sci gold" onclick="sciFunc('acos')">cos⁻¹</button>
+        <button class="btn btn-sci gold" onclick="sciFunc('atan')">tan⁻¹</button>
+        <button class="btn btn-sci gold" onclick="sciFunc('sqrt')">√</button>
+        <button class="btn btn-sci gold" onclick="sciFunc('cbrt')">∛</button>
+        <!-- Row 3 -->
+        <button class="btn btn-sci purple" onclick="sciFunc('pow2')">x²</button>
+        <button class="btn btn-sci purple" onclick="sciFunc('pow3')">x³</button>
+        <button class="btn btn-sci purple" onclick="sciInput('^')">xʸ</button>
+        <button class="btn btn-sci purple" onclick="sciFunc('inv')">1/x</button>
+        <button class="btn btn-sci purple" onclick="sciFunc('abs')">|x|</button>
+        <!-- Row 4 -->
+        <button class="btn btn-sci" onclick="sciInput('π')">π</button>
+        <button class="btn btn-sci" onclick="sciInput('e')">e</button>
+        <button class="btn btn-sci" onclick="sciFunc('fact')">n!</button>
+        <button class="btn btn-sci" onclick="memStore()">MS</button>
+        <button class="btn btn-sci" onclick="memRecall()">MR</button>
+      </div>
+    </div>
+ 
+    <!-- MAIN BUTTON GRID -->
+    <div class="main-grid">
+      <!-- Row 1 -->
+      <button class="btn btn-func" onclick="clearAll()">AC</button>
+      <button class="btn btn-func" onclick="toggleSign()">+/−</button>
+      <button class="btn btn-func" onclick="percentage()">%</button>
+      <button class="btn btn-op"   onclick="inputOp('÷')">÷</button>
+      <!-- Row 2 -->
+      <button class="btn btn-num"  onclick="inputNum('7')">7</button>
+      <button class="btn btn-num"  onclick="inputNum('8')">8</button>
+      <button class="btn btn-num"  onclick="inputNum('9')">9</button>
+      <button class="btn btn-op"   onclick="inputOp('×')">×</button>
+      <!-- Row 3 -->
+      <button class="btn btn-num"  onclick="inputNum('4')">4</button>
+      <button class="btn btn-num"  onclick="inputNum('5')">5</button>
+      <button class="btn btn-num"  onclick="inputNum('6')">6</button>
+      <button class="btn btn-op"   onclick="inputOp('−')">−</button>
+      <!-- Row 4 -->
+      <button class="btn btn-num"  onclick="inputNum('1')">1</button>
+      <button class="btn btn-num"  onclick="inputNum('2')">2</button>
+      <button class="btn btn-num"  onclick="inputNum('3')">3</button>
+      <button class="btn btn-op"   onclick="inputOp('+')">+</button>
+      <!-- Row 5 -->
+      <button class="btn btn-num btn-zero" onclick="inputNum('0')">0</button>
+      <button class="btn btn-num" onclick="inputDot()">.</button>
+      <button class="btn btn-eq"  onclick="calculate()">=</button>
+    </div>
+ 
+    <!-- BACKSPACE ROW -->
+    <div style="padding:0 14px 14px;display:flex;gap:8px;">
+      <button class="btn btn-func" style="flex:1;padding:12px 8px;font-size:14px;" onclick="backspace()">⌫ Backspace</button>
+      <button class="btn btn-func" style="flex:1;padding:12px 8px;font-size:14px;" onclick="clearHistory()">🗑 History</button>
+    </div>
+ 
+  </div><!-- /calc-card -->
+ 
+  <div class="app-footer">Built with ❤️ by <span>NexaCalc</span> · All calculations are accurate.</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
